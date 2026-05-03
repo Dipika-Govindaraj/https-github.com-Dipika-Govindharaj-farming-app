@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Farming Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (CDN for convenience) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header -->
+        <header id="main-header">
+            <div class="logo">
+                <i data-lucide="sprout"></i>
+                <span>Smart Farmer</span>
+            </div>
+            <div class="header-actions">
+                <button id="voice-toggle" class="icon-btn" title="Voice Guidance">
+                    <i data-lucide="volume-2"></i>
+                </button>
+                <button id="lang-switch" class="icon-btn" title="Switch Language">
+                    <i data-lucide="languages"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content (SPA Router Outlet) -->
+        <main id="router-outlet">
+            <!-- Content will be injected here by app.js -->
+            <div class="loader">
+                <div class="spinner"></div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav id="bottom-nav">
+            <button class="nav-item active" data-view="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-view="soil">
+                <i data-lucide="camera"></i>
+                <span>Soil Scan</span>
+            </button>
+            <button class="nav-item" data-view="weather">
+                <i data-lucide="cloud-sun"></i>
+                <span>Weather</span>
+            </button>
+            <button class="nav-item" data-view="history">
+                <i data-lucide="history"></i>
+                <span>History</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- App Logic -->
+    <script type="module" src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+        });
+
+        // Detect if app failed to load (usually due to opening index.html as a file)
+        setTimeout(() => {
+            const outlet = document.getElementById('router-outlet');
+            const loader = outlet.querySelector('.loader');
+            if (loader && window.getComputedStyle(loader).display !== 'none') {
+                if (window.location.protocol === 'file:') {
+                    outlet.innerHTML = `
+                        <div class="card" style="margin-top:20px; text-align:center; padding:40px;">
+                            <i data-lucide="alert-triangle" style="color:var(--accent); width:48px; height:48px; margin-bottom:10px;"></i>
+                            <h2 style="color:var(--primary)">Cannot Open Directly</h2>
+                            <p style="margin:10px 0; font-size:0.9rem;">Modern browsers block security features when opening files directly.</p>
+                            <p style="font-weight:700;">Please run the 'Launch Smart Farmer.bat' file or use a local server like 'Live Server' in VS Code.</p>
+                            <div style="background:var(--bg-light); padding:10px; border-radius:8px; margin-top:20px; font-family:monospace; font-size:0.8rem;">
+                                python -m http.server 8000
+                            </div>
+                        </div>
+                    `;
+                    if (window.lucide) lucide.createIcons();
+                }
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
